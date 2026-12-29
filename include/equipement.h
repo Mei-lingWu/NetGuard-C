@@ -22,4 +22,8 @@ typedef struct {
 
 } Equipement;
 
+void affichageParc(Equipement parc[], int taille);
+int rechercheParEquipement(Equipement *parc[], int taille, char type);
+void compterParEtat(Equipement parc[], int taille);
+
 #endif
