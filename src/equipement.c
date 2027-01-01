@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <strings.h>
 
-void afficherParc(Equipement parc[], int taille) {
+void afficherParc(Equipement *parc, int taille) {
     afficherEntete();
 
     for (int i = 0; i < taille; i++) {
@@ -10,7 +10,7 @@ void afficherParc(Equipement parc[], int taille) {
     }
 }
 
-void rechercherParType(Equipement parc[], int taille, const char *type) {
+void rechercherParType(Equipement *parc, int taille, const char *type) {
     afficherEntete();
 
     int cpt = 0;
@@ -31,7 +31,7 @@ void rechercherParType(Equipement parc[], int taille, const char *type) {
     }
 }
 
-void compterParEtat(Equipement parc[], int taille) {
+void compterParEtat(Equipement *parc, int taille) {
     int cptActif = 0;
     int cptInactif = 0;
 
