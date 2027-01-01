@@ -1,45 +1,34 @@
 #include "equipement.h"
 #include <stdio.h>
-#include <string.h>
+#include <strings.h>
 
-void affichageParc(Equipement parc[], int taille) {
-    printf("ID  | Nom          | Adresse IP      | Type     | Etat    | Risque\n");
-    printf("------------------------------------------------------------------\n");
+void afficherParc(Equipement parc[], int taille) {
+    afficherEntete();
 
     for (int i = 0; i < taille; i++) {
-        const char *etatStr = (parc[i].EtatEquipement == ACTIF) ? "Actif" : "Inactif";
-
-        const char *risqueStr;
-        switch (parc[i].RisqueEquipement) {
-            case FAIBLE: 
-            risqueStr = "Faible"; 
-            break;
-
-            case MOYEN:  
-            risqueStr = "Moyen";  
-            break;
-
-            case ELEVE:  
-            risqueStr = "Eleve";  
-            break;
-
-            default:     
-            risqueStr = "Inconnu";
-        }
-
-        printf("%-3d | %-12s | %3d.%3d.%3d.%-3d | %-8s | %-7s | %s \n",
-               parc[i].id,
-               parc[i].nomEquipement,
-               parc[i].adresseIP[0], parc[i].adresseIP[1],
-               parc[i].adresseIP[2], parc[i].adresseIP[3],
-               parc[i].typeEquipement,
-               etatStr,
-               risqueStr);
+        afficherUnEquipement(&parc[i]);
     }
 }
 
-int rechercheParEquipement(Equipement *parc[], int taille, char type) {
-    return(1);
+void rechercherParType(Equipement parc[], int taille, const char *type) {
+    afficherEntete();
+
+    int cpt = 0;
+
+    for (int i = 0; i < taille; i++) { 
+        //strcasecmp pour que ça prenne en compte toutes les possibilités (Serveur, serveur, SERVEUR, etc.)
+        if(strcasecmp(parc[i].typeEquipement, type) == 0) {
+            afficherUnEquipement(&parc[i]);
+            cpt++;
+        }
+    }
+
+    if(cpt == 0){
+        printf("\nIl n'existe aucun equipement de type : %s \n", type);
+    }
+    else{
+        printf("\nIl existe %d equipement(s) de type : %s \n", cpt, type);
+    }
 }
 
 void compterParEtat(Equipement parc[], int taille) {
@@ -47,7 +36,7 @@ void compterParEtat(Equipement parc[], int taille) {
     int cptInactif = 0;
 
     for (int i = 0; i < taille; i++) {
-        if (parc[i].EtatEquipement == ACTIF) {
+        if (parc[i].etatEquipement == ACTIF) {
             cptActif++;
         }
         else {
@@ -55,5 +44,40 @@ void compterParEtat(Equipement parc[], int taille) {
         }
     }
 
-    printf("Equipements actifs : %d | inactifs : %d", cptActif, cptInactif);
+    printf("\nEquipements actifs : %d | inactifs : %d \n", cptActif, cptInactif);
+}
+
+const char *risqueToString(Risque risque){
+    switch (risque) {
+            case FAIBLE: 
+            return("Faible"); 
+
+            case MOYEN:  
+            return("Moyen");
+
+            case ELEVE:  
+            return("Eleve");
+
+            default:     
+            return("Inconnu");
+        }
+}
+
+void afficherEntete(){
+    printf("\nID  | Nom          | Adresse IP      | Type     | Etat    | Risque \n");
+    printf("------------------------------------------------------------------ \n");
+}
+
+const void afficherUnEquipement (const Equipement *eqmt) {
+    const char *etatStr = (eqmt->etatEquipement == ACTIF) ? "Actif" : "Inactif";
+    const char *risqueStr = risqueToString(eqmt->risqueEquipement);
+
+    printf("%-3d | %-12s | %3d.%3d.%3d.%-3d | %-8s | %-7s | %s \n",
+        eqmt->id,
+        eqmt->nomEquipement,
+        eqmt->adresseIP[0], eqmt->adresseIP[1],
+        eqmt->adresseIP[2], eqmt->adresseIP[3],
+        eqmt->typeEquipement,
+        etatStr,
+        risqueStr);
 }
