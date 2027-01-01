@@ -20,8 +20,27 @@ int main() {
 
     char typeEquipement[20];
     printf("\nQuelle type d'équipement recherché vous ? : ");
-    scanf("%s", typeEquipement);
+    scanf("%s", &typeEquipement);
 
     rechercherParType(parcInformatique, taille, typeEquipement);
     compterParEtat(parcInformatique, taille);
+
+    Equipement *e = rechercherParId(parcInformatique, taille, 2);
+    printf("\nEquipement par recherche Id \n");
+    afficherUnEquipement(e);
+
+    int adresseIP[4];
+    printf("\nEntrez une adresse IP a rechercher (format x.x.x.x) : ");
+    if (scanf("%d.%d.%d.%d", &adresseIP[0], &adresseIP[1], &adresseIP[2], &adresseIP[3]) == 4) {
+        Equipement *trouve = rechercherParIp(parcInformatique, taille, adresseIP);
+        if (trouve != NULL){
+            afficherUnEquipement(trouve);
+        }
+        else {
+            printf("\nIl n'existe pas d'équipement avec l'adresse IP : %3d.%3d.%3d.%3d", adresseIP[0], adresseIP[1], adresseIP[2], adresseIP[3]);
+        }
+    }
+    else {
+        printf("\nFormat d'adresse IP invalide \n");
+    }
 }

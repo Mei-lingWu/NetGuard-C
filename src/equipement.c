@@ -47,6 +47,44 @@ void compterParEtat(Equipement *parc, int taille) {
     printf("\nEquipements actifs : %d | inactifs : %d \n", cptActif, cptInactif);
 }
 
+Equipement *ajouterNouvelEquipement(Equipement *parc, int *taille) {
+
+}
+
+Equipement *supprimerEquipement(Equipement *parc, int *taille, int id) {
+
+}
+
+void modifierIp(Equipement *parc, int taille, int id, int nouvelleIP[4]) {
+
+}
+
+void modifierEtat(Equipement *parc, int taille, int id, Etat nouvelEtat) {
+
+}
+
+Equipement *rechercherParId(Equipement *parc, int taille, int id) {
+    for (int i = 0; i < taille; i++) {
+        if (parc[i].id == id) {
+                return(&parc[i]);
+        }
+    }
+    printf("\nIl n'existe pas d'équipement avec l'identifiant : %d", id);
+    return NULL;
+}
+
+Equipement *rechercherParIp(Equipement *parc, int taille, int rechercheIP[4]){ 
+    for (int i = 0; i < taille; i++) {
+        if (parc[i].adresseIP[0] == rechercheIP[0] && parc[i].adresseIP[1] == rechercheIP[1] &&
+            parc[i].adresseIP[2] == rechercheIP[2] && parc[i].adresseIP[3] == rechercheIP[3]) {
+                return(&parc[i]);
+        }
+    }
+   
+    return NULL;
+
+}
+
 const char *risqueToString(Risque risque){
     switch (risque) {
             case FAIBLE: 

@@ -41,12 +41,12 @@ void compterParEtat(Equipement *parc, int taille);
     Rechercher un équipement à partir de son identifiant
     Rechercher un équipement à partir de son adresse IP
 */
-void ajouterNouvelEquipement(Equipement *parc, int *taille);
-void supprimerEquipement(Equipement *parc, int *taille, int id);
+Equipement *ajouterNouvelEquipement(Equipement *parc, int *taille);
+Equipement *supprimerEquipement(Equipement *parc, int *taille, int id);
 void modifierIp(Equipement *parc, int taille, int id, int nouvelleIP[4]);
 void modifierEtat(Equipement *parc, int taille, int id, Etat nouvelEtat);
 Equipement *rechercherParId(Equipement *parc, int taille, int id);
-Equipement *rechercherParIp(Equipement *parc, int taille, int nouvelleIP[4]);
+Equipement *rechercherParIp(Equipement *parc, int taille, int rechercheIP[4]);
 
 /*
 const indique que c'est en lecture seulement et qu'on ne peut pas modifier
